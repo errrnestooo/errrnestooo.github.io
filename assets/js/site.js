@@ -36,7 +36,6 @@
     const map = {
       "index.html": "nav.home",
       "": "nav.home",
-      "diary.html": "nav.diary",
       "stories.html": "nav.stories",
       "field-notes.html": "nav.notes",
       "now.html": "nav.now",

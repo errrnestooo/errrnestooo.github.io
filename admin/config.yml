@@ -22,28 +22,6 @@ slug:
   sanitize_replacement: "-"
 
 collections:
-  - name: "diary"
-    label: "Diary Posts"
-    label_singular: "Diary Post"
-    folder: "content/diary"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    extension: "md"
-    format: "frontmatter"
-    preview_path: "diary.html"
-    editor:
-      preview: true
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
-      - { label: "Mood", name: "mood", widget: "string", required: false }
-      - { label: "Location", name: "location", widget: "string", required: false, default: "Singapore" }
-      - { label: "Tags", name: "tags", widget: "list", required: false, default: ["Diary"] }
-      - { label: "Estimated Reading Time", name: "reading_time", widget: "string", required: false, default: "3 min read" }
-      - { label: "Excerpt", name: "excerpt", widget: "text", required: false }
-      - { label: "Cover Image", name: "cover", widget: "image", required: false }
-      - { label: "Body", name: "body", widget: "markdown" }
-
   - name: "stories"
     label: "Stories"
     label_singular: "Story"
@@ -102,9 +80,6 @@ collections:
           - { label: "Page Title", name: "title", widget: "string" }
           - { label: "Subtitle", name: "subtitle", widget: "string" }
           - { label: "Introduction", name: "introduction", widget: "text" }
-          - { label: "Birthday", name: "birthday", widget: "string" }
-          - { label: "Based In", name: "based_in", widget: "string" }
-          - { label: "Work", name: "work", widget: "string" }
           - { label: "Interests", name: "interests", widget: "list" }
           - label: "Life Milestones"
             name: "milestones"

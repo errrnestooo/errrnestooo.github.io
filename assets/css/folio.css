@@ -1,0 +1,49 @@
+/* Editorial layout for Ernest's Journal. All content is intentionally public. */
+.folio-body{margin:0;background:var(--journal-bg);color:var(--journal-text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.folio-shell{max-width:1080px;margin:0 auto;padding:36px 30px 100px}
+.folio-masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--journal-line);padding:0 0 16px}
+.folio-wordmark{font-family:Georgia,"Times New Roman",serif;font-size:25px;letter-spacing:-.8px;color:var(--journal-text);text-decoration:none;font-weight:700}
+.folio-wordmark span{font-weight:400;color:var(--journal-accent)}
+.folio-edition,.folio-kicker{font-size:11px;letter-spacing:.13em;color:var(--journal-muted);font-weight:650}
+.folio-body .site-nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px;margin:14px 0 29px}
+.folio-body .site-nav a{border:1px solid transparent;border-radius:100px;padding:5px 10px;color:var(--journal-muted);font-size:13px;margin:0;text-decoration:none}
+.folio-body .site-nav a:hover,.folio-body .site-nav a.active{color:var(--journal-accent);background:var(--journal-soft);border-color:var(--journal-line)}
+.folio-body a:focus-visible,.folio-body button:focus-visible{outline:2px solid var(--journal-accent);outline-offset:4px}
+.folio-skip{position:fixed;top:-100px;left:16px;background:var(--journal-card);padding:8px 12px;z-index:99;color:var(--journal-text)}
+.folio-skip:focus{top:14px}
+.folio-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr);align-items:center;gap:40px;padding:clamp(26px,5vw,60px);border:1px solid var(--journal-line);border-radius:28px;background:var(--journal-card)}
+.folio-hero h1,.folio-section-hero h1{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.28;font-size:clamp(34px,5.4vw,66px);font-weight:500;letter-spacing:-.035em;margin:15px 0 18px;text-wrap:balance;text-align:left}
+.folio-hero p,.folio-section-hero p{font-size:clamp(15px,1.8vw,18px);color:var(--journal-muted);margin:0;max-width:680px}
+.folio-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:25px}
+.folio-button{padding:11px 20px;border-radius:100px;background:var(--journal-accent);color:var(--journal-card)!important;text-decoration:none;font-weight:650;font-size:14px}
+.folio-link{color:var(--journal-accent);text-decoration:none;font-weight:650;font-size:14px}
+.folio-link:hover{text-decoration:underline;text-underline-offset:4px}
+.folio-illustration{min-height:270px;border:1px solid var(--journal-line);background:linear-gradient(160deg,#f4dfba,#e5b587 45%,#b9825f);border-radius:44% 44% 20px 20px;position:relative;overflow:hidden;isolation:isolate}
+.folio-sun{position:absolute;inset:13% 31% auto;aspect-ratio:1;border-radius:50%;background:#f8ecd4;box-shadow:0 0 0 16px #f8ecd42a}
+.folio-orbit{position:absolute;inset:43% 5% -17%;border-radius:50% 50% 0 0;background:#ad775c;transform:rotate(-15deg);opacity:.7}
+.folio-book{position:absolute;left:20%;right:20%;top:51%;height:29%;border:1px solid #856044;border-radius:7px;background:#f7ead0;box-shadow:0 8px 20px #51321c44;transform:rotate(-7deg)}
+.folio-book:after{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid #b79b78}
+.folio-book span{display:block;width:34%;height:1px;background:#b79b78;margin:10% 10% 0}
+.folio-illustration-caption{position:absolute;bottom:8%;width:100%;text-align:center;color:#fff9e8;font-size:10px;letter-spacing:.17em}
+.folio-section{margin-top:60px}.folio-heading{display:flex;align-items:baseline;gap:20px;justify-content:space-between;border-bottom:1px solid var(--journal-line);margin-bottom:22px;padding-bottom:10px}
+.folio-heading h2,.folio-note h2{margin:0;font-size:clamp(23px,3vw,32px);font-weight:500;font-family:Georgia,"Songti SC",serif}
+.folio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.folio-card,.folio-post{padding:24px;border:1px solid var(--journal-line);border-radius:17px;background:var(--journal-card)}
+.folio-number{display:inline-block;color:var(--journal-accent);font-family:Georgia,serif;font-size:27px;line-height:1}
+.folio-card h3,.folio-post h3{font-size:20px;margin:12px 0 6px;font-weight:650}
+.folio-card p,.folio-post p{margin:0 0 14px;color:var(--journal-muted);font-size:15px}
+.folio-card p:last-child,.folio-post p:last-child{margin:0}
+.folio-posts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.folio-section-hero{border-bottom:1px solid var(--journal-line);padding:20px 0 36px}
+.folio-chronology{display:grid;gap:12px}
+.folio-chronology time{font-size:12px;letter-spacing:.1em;color:var(--journal-accent)}
+.folio-chronology h2{margin:4px 0 8px;font-size:23px;font-weight:550}
+.folio-note{margin-top:45px;padding:27px 30px;background:var(--journal-soft);border-left:3px solid var(--journal-accent);border-radius:5px 17px 17px 5px}
+.folio-note p{margin:8px 0 0;color:var(--journal-muted)}
+.folio-footer{border-top:1px solid var(--journal-line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:56px;padding-top:18px;color:var(--journal-muted);font-size:12px}
+.folio-footer a{color:var(--journal-accent)}
+@media(max-width:760px){.folio-shell{padding:26px 16px 96px}.folio-masthead{align-items:flex-start;flex-direction:column;gap:4px}.folio-body .site-nav{margin:12px 0 20px}.folio-hero{grid-template-columns:1fr;gap:24px}.folio-illustration{min-height:215px;max-width:340px;width:100%;justify-self:center}.folio-section{margin-top:42px}.folio-heading{flex-direction:column;gap:4px}.folio-grid,.folio-posts{grid-template-columns:1fr}.folio-note{padding:20px}.folio-card,.folio-post{padding:19px}}
+@media(min-width:1100px) and (max-width:1450px){.folio-shell{padding-right:92px}}
+@media(prefers-reduced-motion:reduce){.folio-body *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.folio-feature{display:grid;grid-template-columns:minmax(180px,260px) 1fr;align-items:center;gap:clamp(20px,5vw,45px);padding:28px;background:var(--journal-card);border:1px solid var(--journal-line);border-radius:24px}.folio-feature h2{font-family:Georgia,"Songti SC",serif;font-size:clamp(25px,3.5vw,40px);font-weight:500;margin:9px 0}.folio-feature p{color:var(--journal-muted);margin-bottom:24px}.folio-feature .folio-link{margin-left:8px}.novel-cover{aspect-ratio:3/4;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(150deg,#283c40,#416267 48%,#c19b6c 49%,#d9b88e 78%);border-radius:8px 17px 17px 8px;color:#fff0d7;padding:18px;box-shadow:7px 8px 18px #45302033;display:flex;flex-direction:column;justify-content:center;gap:8px}.novel-cover:after{content:"";position:absolute;inset:55% -15% -45%;background:#b77f56;border-radius:60%;transform:rotate(-20deg);z-index:-1}.novel-cover:before{content:"";position:absolute;width:25%;aspect-ratio:1;border-radius:50%;top:10%;right:14%;background:#f6d7a6;z-index:-1}.novel-cover span,.novel-cover small{font-size:10px;letter-spacing:.17em}.novel-cover strong{font-family:Georgia,"Songti SC",serif;font-size:clamp(25px,4vw,36px);font-weight:500;letter-spacing:2px}.novel-cover i{position:absolute;left:14%;right:10%;bottom:24%;border-top:1px solid #ffe9c5;transform:rotate(-8deg)}.folio-reader{max-width:740px;margin:20px auto 0}.folio-reader .folio-reader-note{font-size:14px;color:var(--journal-muted)}.folio-prose{font:18px/2.15 Georgia,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em;text-align:justify}.folio-prose p{margin:1.45em 0;text-indent:2em}.folio-reading-progress{position:fixed;top:0;left:0;height:3px;background:var(--journal-accent);z-index:100;width:0}.folio-reader h2{font-weight:500;font-size:22px}@media(max-width:650px){.folio-feature{grid-template-columns:1fr;padding:20px}.novel-cover{width:min(70%,220px);justify-self:center}.folio-prose{font-size:17px;line-height:2}.folio-feature .folio-link{display:inline-block;margin-top:10px}}

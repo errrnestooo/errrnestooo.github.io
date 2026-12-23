@@ -15,7 +15,6 @@
   <main class="journal-page">
     <div class="nav">
       <a href="index.html">&#x9996;&#x9875;</a>
-      <a href="diary.html">&#x65E5;&#x8BB0;</a>
       <a href="stories.html">&#x5C0F;&#x8BF4;</a>
       <a href="field-notes.html">&#x672D;&#x8BB0;</a>
       <a href="now.html">&#x8FD1;&#x51B5;</a>
@@ -55,16 +54,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", function(){
       const lightbox = document.querySelector(".lightbox");
-      document.querySelectorAll(".photo-tile").forEach(function(tile){
-        tile.addEventListener("click", function(){
-          lightbox.classList.add("is-open");
-          lightbox.setAttribute("aria-hidden", "false");
-        });
-      });
-      lightbox.addEventListener("click", function(){
-        lightbox.classList.remove("is-open");
-        lightbox.setAttribute("aria-hidden", "true");
-      });
+      const art = lightbox.querySelector(".photo-art");let lastTile=null; function close(){lightbox.classList.remove("is-open");lightbox.setAttribute("aria-hidden","true");lastTile?.focus();} document.querySelectorAll(".photo-tile").forEach(function(tile){tile.tabIndex=0;tile.setAttribute("role","button");const caption=tile.querySelector("figcaption");tile.setAttribute("aria-label",caption?.textContent||"Color study");function open(){lastTile=tile;const source=tile.querySelector(".photo-art");art.style.setProperty("--photo-color",source.style.getPropertyValue("--photo-color"));lightbox.classList.add("is-open");lightbox.setAttribute("aria-hidden","false");}tile.addEventListener("click",open);tile.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});lightbox.addEventListener("click",close);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lightbox.classList.contains("is-open"))close()});
     });
   </script>
   <script src="assets/js/i18n.js"></script>

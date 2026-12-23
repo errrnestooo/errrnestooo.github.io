@@ -241,7 +241,6 @@ select{
 
   <div class="nav">
     <a href="index.html">首页</a>
-    <a href="diary.html">日记</a>
     <a href="stories.html">小说</a>
     <a href="field-notes.html">札记</a>
     <a href="now.html">近况</a>
@@ -293,11 +292,11 @@ const trips = [
   {
     country:{ zh:"马达加斯加", en:"Madagascar" },
     city:{ zh:"塔那那利佛 / 猴面包树大道", en:"Antananarivo / Baobab Avenue" },
-    year:"2026",
+    year:{ zh:"未定", en:"Future" },
     continent:"Africa",
     transportation:{ zh:"飞机", en:"Flight" },
     status:"planned",
-    memories:{ zh:"一场正在计划中的旅行：猴面包树、岛上的路，以及慢慢写下来的笔记。", en:"A planned journey for baobabs, island roads, and slow notebooks." },
+    memories:{ zh:"旅行灵感：猴面包树、岛上的路，以及慢慢写下来的笔记。", en:"Travel inspiration: baobabs, island roads, and slow notebooks." },
     budget:{ zh:"计划中", en:"Planning" },
     color:"#9f7f52"
   },
@@ -373,7 +372,6 @@ function renderTrips(){
       button.textContent = window.ErnestI18n ? window.ErnestI18n.t(key) : (open ? "Hide details" : "View details");
     });
   });
-  window.ErnestI18n?.apply();
 }
 
 function updateTravelFilterLabels(){

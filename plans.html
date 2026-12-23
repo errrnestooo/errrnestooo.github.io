@@ -543,7 +543,6 @@
   <h1 data-i18n="plans.title">计划</h1>
   <div class="nav">
     <a href="index.html">首页</a>
-    <a href="diary.html">日记</a>
     <a href="stories.html">小说</a>
     <a href="field-notes.html">札记</a>
     <a href="now.html">近况</a>
@@ -584,7 +583,7 @@
   </div>
   <div class="sync-toolbar">
     <div class="left">
-      <span class="small" data-i18n="plans.sync">云同步准备：API + 本地草稿 + JSON 备份</span>
+      <span class="small" data-i18n="plans.sync">仅保存在本机浏览器 · JSON 备份 · 不上传</span>
       <select id="planColorInput" class="plan-color-select" aria-label="Trip color label">
         <option value="#c98b57" data-i18n="plans.colorAmber">琥珀色标签</option>
         <option value="#7a4e2d" data-i18n="plans.colorCocoa">可可色标签</option>
@@ -683,8 +682,9 @@
 
   <div class="usage-chart" id="usageChart"></div>
 
+  <p class="small"><a href="https://www.mom.gov.sg/employment-practices/public-holidays" target="_blank" rel="noopener noreferrer" data-zh="新加坡公共假期官方资料（补假依适用安排）" data-en="Official Singapore public holidays (observed days depend on applicable arrangements)">新加坡公共假期官方资料（补假依适用安排）</a></p>
   <div class="future-note" data-i18n="plans.future">
-    未来结构已预留：AI 旅行总结、AI 日记助手、行程生成器、Cloudflare KV 同步和登录系统都可以接入同一份计划数据。
+    计划数据只保存在此浏览器，不会自动上传或同步；共享设备并非私人保险箱，请勿填写敏感资料，定期使用 JSON 导出备份。
   </div>
 </div>
 
@@ -697,14 +697,31 @@ const SG_PUBLIC_HOLIDAYS = {
     "2026-01-01": { zh: "元旦", en: "New Year's Day" },
     "2026-02-17": { zh: "农历新年（初一）", en: "Chinese New Year (Day 1)" },
     "2026-02-18": { zh: "农历新年（初二）", en: "Chinese New Year (Day 2)" },
-    "2026-03-20": { zh: "耶稣受难日", en: "Good Friday" },
+    "2026-04-03": { zh: "耶稣受难日", en: "Good Friday" },
     "2026-05-01": { zh: "劳动节", en: "Labour Day" },
-    "2026-05-03": { zh: "开斋节", en: "Hari Raya Puasa" },
-    "2026-05-24": { zh: "卫塞节", en: "Vesak Day" },
-    "2026-06-27": { zh: "哈芝节", en: "Hari Raya Haji" },
+    "2026-03-21": { zh: "开斋节", en: "Hari Raya Puasa" },
+    "2026-05-31": { zh: "卫塞节", en: "Vesak Day" },
+    "2026-05-27": { zh: "哈芝节", en: "Hari Raya Haji" },
     "2026-08-09": { zh: "国庆日", en: "National Day" },
     "2026-11-08": { zh: "屠妖节", en: "Deepavali" },
+    "2026-06-01": { zh: "卫塞节补假", en: "Vesak Day observed" },
+    "2026-08-10": { zh: "国庆日补假", en: "National Day observed" },
+    "2026-11-09": { zh: "屠妖节补假", en: "Deepavali observed" },
     "2026-12-25": { zh: "圣诞节", en: "Christmas Day" }
+  },
+  2027: {
+    "2027-01-01": { zh:"元旦", en:"New Year's Day" },
+    "2027-02-06": { zh:"农历新年（初一）", en:"Chinese New Year (Day 1)" },
+    "2027-02-07": { zh:"农历新年（初二）", en:"Chinese New Year (Day 2)" },
+    "2027-02-08": { zh:"农历新年补假", en:"Chinese New Year observed" },
+    "2027-03-10": { zh:"开斋节", en:"Hari Raya Puasa" },
+    "2027-03-26": { zh:"耶稣受难日", en:"Good Friday" },
+    "2027-05-01": { zh:"劳动节", en:"Labour Day" },
+    "2027-05-17": { zh:"哈芝节", en:"Hari Raya Haji" },
+    "2027-05-20": { zh:"卫塞节", en:"Vesak Day" },
+    "2027-08-09": { zh:"国庆日", en:"National Day" },
+    "2027-10-28": { zh:"屠妖节", en:"Deepavali" },
+    "2027-12-25": { zh:"圣诞节", en:"Christmas Day" }
   }
 };
 
@@ -723,34 +740,45 @@ function getPublicHolidayLabel(dateObj){
 /* =========
    Storage / API
    ========= */
-const API_URL = "https://cool-water-2111.ydf756vf8h.workers.dev";
+const STORAGE_PLANS = "ernest_saved_plans_local_v1";
 const STORAGE_DRAFT = "ernest_plans_draft_v2";
 
-async function loadSavedPlansFromServer(){
-  try{
-    const res = await fetch(API_URL);
-    if(!res.ok) throw new Error("Failed to load saved plans");
-    const data = await res.json();
-    return Array.isArray(data) ? data : [];
-  }catch(e){
+function normalizePlanArray(data){
+  if(!Array.isArray(data) || data.length > 1000) throw new Error("Invalid plan list");
+  return data.map((p) => {
+    if(!p || typeof p !== "object") throw new Error("Invalid plan");
+    const dates = Array.isArray(p.dates) ? [...new Set(p.dates.filter((v) => {
+      if(typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+      const d = new Date(v + "T12:00:00Z");
+      return Number.isFinite(d.valueOf()) && d.toISOString().slice(0,10) === v;
+    }))].sort() : [];
+    const id = typeof p.id === "string" && /^[A-Za-z0-9_-]{1,100}$/.test(p.id) ? p.id : newId();
+    const name = typeof p.name === "string" && p.name.trim() ? p.name.slice(0,200) : "Untitled Plan";
+    const note = typeof p.note === "string" ? p.note.slice(0,5000) : "";
+    const color = typeof p.color === "string" && /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : "#c98b57";
+    return { id, name, note, dates, color };
+  });
+}
+
+async function loadSavedPlansLocal(){
+  try {
+    return normalizePlanArray(JSON.parse(localStorage.getItem(STORAGE_PLANS) || "[]"));
+  } catch(e) {
     console.error(e);
+    alert(isEnglish() ? "Cannot read local plans. Existing browser storage was not overwritten." : "无法读取本地计划。现有浏览器存储未覆盖。");
     return [];
   }
 }
 
-async function saveSavedPlansToServer(data){
-  try{
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    });
-    if(!res.ok) throw new Error("Failed to save saved plans");
-  }catch(e){
+async function saveSavedPlansLocal(data){
+  try {
+    const safe = normalizePlanArray(data);
+    localStorage.setItem(STORAGE_PLANS, JSON.stringify(safe));
+    return true;
+  } catch(e) {
     console.error(e);
-    alert("Save failed. The server did not write successfully.");
+    alert(isEnglish() ? "Could not save to this browser. Your changes were not committed." : "无法保存到本机浏览器，未提交这次更改。");
+    return false;
   }
 }
 
@@ -1166,8 +1194,9 @@ function renderSavedPlans(){
       const name = plan?.name || (isEn ? "this plan" : "这条计划");
       if(!confirm(isEn ? `Delete ${name}?` : `删除「${name}」吗？`)) return;
 
-      savedPlans = savedPlans.filter(p => p.id !== id);
-      await saveSavedPlansToServer(savedPlans);
+      const nextPlans = savedPlans.filter(p => p.id !== id);
+      if(!await saveSavedPlansLocal(nextPlans)) return;
+      savedPlans = nextPlans;
 
       if(editingPlanId === id){
         exitEditMode(true);
@@ -1291,11 +1320,7 @@ function exportPlans(){
     version: 2,
     exportedAt: new Date().toISOString(),
     source: "Ernest's Journal",
-    syncReady: {
-      provider: "Cloudflare KV",
-      auth: "future-login-system",
-      ai: ["travel summaries", "diary assistant", "itinerary generator"]
-    },
+    storage: { provider: "local-browser", uploaded: false },
     plans: savedPlans
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
@@ -1313,18 +1338,14 @@ async function importPlans(file){
   const incoming = Array.isArray(payload) ? payload : payload.plans;
   if(!Array.isArray(incoming)) throw new Error("Invalid plans JSON");
 
-  savedPlans = incoming.map(plan => ({
-    id: plan.id || newId(),
-    name: plan.name || "Untitled Plan",
-    note: plan.note || "",
-    dates: Array.isArray(plan.dates) ? plan.dates : [],
-    color: plan.color || "#c98b57"
-  }));
-
-  await saveSavedPlansToServer(savedPlans);
+  const nextPlans = normalizePlanArray(incoming);
+  if(savedPlans.length && !confirm(isEnglish() ? "Replace the plans saved in this browser with this import?" : "此导入会替换本机浏览器中已保存的计划，是否继续？")) return false;
+  if(!await saveSavedPlansLocal(nextPlans)) return false;
+  savedPlans = nextPlans;
   renderSavedPlans();
   renderYearlySummary();
   renderTravelStats();
+  return true;
 }
 
 /* ==========
@@ -1367,7 +1388,7 @@ importPlansFile.addEventListener("change", async () => {
   const file = importPlansFile.files[0];
   if(!file) return;
   try{
-    await importPlans(file);
+    if(!await importPlans(file)) return;
     alert(isEnglish() ? "Imported plans successfully." : "计划已成功导入。");
   }catch(e){
     console.error(e);
@@ -1429,8 +1450,9 @@ savePlanBtn.addEventListener("click", async () => {
       exitEditMode(true);
       return;
     }
-    savedPlans[idx] = { ...savedPlans[idx], name, note, dates, color };
-    await saveSavedPlansToServer(savedPlans);
+    const nextPlans = savedPlans.map((p, i) => i === idx ? { ...p, name, note, dates, color } : p);
+    if(!await saveSavedPlansLocal(nextPlans)) return;
+    savedPlans = nextPlans;
 
     exitEditMode(true);
     renderSavedPlans();
@@ -1441,8 +1463,9 @@ savePlanBtn.addEventListener("click", async () => {
   }
 
   const plan = { id:newId(), name, note, dates, color };
-  savedPlans.push(plan);
-  await saveSavedPlansToServer(savedPlans);
+  const nextPlans = [...savedPlans, plan];
+  if(!await saveSavedPlansLocal(nextPlans)) return;
+  savedPlans = nextPlans;
 
   draftDates = {};
   saveDraft();
@@ -1464,7 +1487,7 @@ savePlanBtn.addEventListener("click", async () => {
    First render
    ========== */
 async function initPage(){
-  savedPlans = await loadSavedPlansFromServer();
+  savedPlans = await loadSavedPlansLocal();
   updateDraftHint();
   renderCalendar();
   renderDraftPreview();

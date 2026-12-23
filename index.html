@@ -1,174 +1,33 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ernest's Journal 是一个安静的个人档案，用来保存日记、旅行、计划和人生进度。">
-  <meta property="og:title" content="Ernest's Journal">
-  <meta property="og:description" content="一个温暖、简洁的个人日记与生活档案。">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://songyangao.com/">
-  <title>Ernest's Journal - 一段正在进行的人生</title>
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <style>
-    :root{
-      --bg:#fbf7f0;
-      --card:#ffffffcc;
-      --text:#1f1f1f;
-      --muted:#6b5f54;
-      --line:#eadfce;
-      --link:#7a4e2d;
-      --selected:#f2e7d6;
-    }
-
-    body{
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
-      max-width:860px;
-      margin:0 auto;
-      padding:56px 22px;
-      background:var(--bg);
-      color:var(--text);
-      line-height:1.8;
-    }
-
-    h1{
-      text-align:center;
-      letter-spacing:.3px;
-      margin:0 0 12px;
-      font-size:42px;
-    }
-
-    .subtitle{
-      text-align:center;
-      color:var(--muted);
-      margin:0 0 28px;
-      font-size:14px;
-    }
-
-    .nav{
-      text-align:center;
-      margin-bottom:34px;
-    }
-
-    .nav a{
-      margin:0 12px;
-      text-decoration:none;
-      color:var(--muted);
-      padding:6px 8px;
-      border-radius:10px;
-      transition:background .15s ease,color .15s ease;
-    }
-
-    .nav a:hover{
-      background:var(--selected);
-      color:var(--link);
-    }
-
-    .post{
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:18px;
-      padding:22px;
-      margin:18px 0;
-      box-shadow:0 6px 18px rgba(0,0,0,.04);
-      scroll-margin-top:24px;
-    }
-
-    .post h2{
-      margin:0 0 10px;
-      font-size:26px;
-    }
-
-    .post p{
-      margin:0 0 12px;
-      color:#3a342f;
-    }
-
-    .post-meta{
-      color:var(--muted);
-      font-size:13px;
-      margin-bottom:10px;
-    }
-
-    .readmore{
-      color:var(--link);
-      text-decoration:none;
-      font-size:14px;
-    }
-
-    .readmore:hover{ text-decoration:underline; }
-
-    @media (max-width:640px){
-      body{ padding:34px 16px 56px; }
-      h1{ font-size:34px; }
-      .nav{
-        display:flex;
-        flex-wrap:wrap;
-        justify-content:center;
-        gap:8px;
-      }
-      .nav a{ margin:0; background:rgba(255,255,255,.45); }
-      .post{ padding:18px; border-radius:16px; }
-      .post h2{ font-size:22px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="一个关于经济、技术、写作与旅行的公开数字花园。">
+<meta property="og:title" content="Ernest’s Journal | Ernest's Journal">
+<meta property="og:description" content="一个关于经济、技术、写作与旅行的公开数字花园。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://songyangao.com/">
+<title>Ernest’s Journal | Ernest's Journal</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/folio.css">
+<noscript><style>body:not(.is-loaded)>*{opacity:1!important}.fade-in{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
-
-<h1>Ernest's Journal</h1>
-<p class="subtitle" data-i18n="home.subtitle">一段正在进行的人生，被安静地保存。</p>
-
-<div class="nav">
-  <a href="index.html">首页</a>
-  <a href="diary.html">日记</a>
-  <a href="stories.html">小说</a>
-  <a href="field-notes.html">札记</a>
-  <a href="now.html">近况</a>
-  <a href="timeline.html">时间线</a>
-  <a href="travel.html">旅行</a>
-  <a href="travel-map.html">地图</a>
-  <a href="library.html">书影音</a>
-  <a href="photos.html">照片</a>
-  <a href="life.html">生活</a>
-  <a href="plans.html">计划</a>
-  <a href="about.html">关于</a>
+<body class="folio-body is-loaded">
+<a class="folio-skip" href="#main" data-zh="跳到正文" data-en="Skip to content">跳到正文</a>
+<div class="folio-shell">
+<header class="folio-masthead"><a class="folio-wordmark" href="index.html">Ernest<span>’s Journal</span></a><span class="folio-edition" data-zh="数字花园 · 持续生长" data-en="Digital garden · always growing">数字花园 · 持续生长</span></header>
+<nav class="nav site-nav" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">首页</a><a href="stories.html">小说</a><a href="field-notes.html">札记</a><a href="now.html">近况</a><a href="timeline.html">时间线</a><a href="travel.html">旅行</a><a href="travel-map.html">地图</a><a href="library.html">书影音</a><a href="photos.html">照片</a><a href="life.html">生活</a><a href="plans.html">计划</a><a href="about.html">关于</a></nav>
+<main id="main"><section class="folio-hero"><div class="folio-hero-copy"><span class="folio-kicker">EST. 2026 · FIELD NOTES</span><h1 data-zh="把复杂的世界，写得简单一点。" data-en="Making a complicated world a little clearer.">把复杂的世界，写得简单一点。</h1><p data-zh="你好，我是 Ernest。这里记录值得分享的观察：经济与商业、技术与创造、路上的故事，以及日常生活中可以慢慢理解的事情。" data-en="Hello, I’m Ernest. This is a place for observations worth sharing: economics and business, technology and making, stories from the road, and the small things we learn to understand.">你好，我是 Ernest。这里记录值得分享的观察：经济与商业、技术与创造、路上的故事，以及日常生活中可以慢慢理解的事情。</p><div class="folio-actions"><a class="folio-button" href="about.html" data-zh="认识 Ernest" data-en="Meet Ernest">认识 Ernest</a><a class="folio-link" href="field-notes.html" data-zh="阅读札记 →" data-en="Read field notes →">阅读札记 →</a></div></div><div class="folio-illustration" role="img" aria-label="Abstract illustration of an open notebook and rising sun"><div class="folio-sun"></div><div class="folio-orbit"></div><div class="folio-book"><span></span><span></span><span></span></div><div class="folio-illustration-caption">NOTICE · QUESTION · BUILD</div></div></section>
+<section class="folio-section"><div class="folio-heading"><span class="folio-kicker">01 / EXPLORE</span><h2 data-zh="从这里开始" data-en="Explore the journal">从这里开始</h2></div><div class="folio-grid">
+<article class="folio-card"><span class="folio-number">01</span><h3 data-zh="理解商业" data-en="Understanding business">理解商业</h3><p data-zh="从经济、财务和组织的视角，思考数字背后的逻辑。" data-en="Thinking through the logic behind numbers, economics, finance and organisations.">从经济、财务和组织的视角，思考数字背后的逻辑。</p><a class="folio-link" href="field-notes.html" data-zh="阅读札记 →" data-en="Read notes →">阅读札记 →</a></article>
+<article class="folio-card"><span class="folio-number">02</span><h3 data-zh="创造与技术" data-en="Building with technology">创造与技术</h3><p data-zh="关注工具、AI 和小型实验，探索如何把想法变成可以使用的东西。" data-en="Exploring tools, AI and small experiments that turn ideas into things people can use.">关注工具、AI 和小型实验，探索如何把想法变成可以使用的东西。</p><a class="folio-link" href="now.html" data-zh="看看近况 →" data-en="See what's next →">看看近况 →</a></article>
+<article class="folio-card"><span class="folio-number">03</span><h3 data-zh="在路上" data-en="On the road">在路上</h3><p data-zh="旅行不仅是抵达，也是一种观察历史、文化和他人生活的方式。" data-en="Travel is a way of paying attention to history, culture and how other people live.">旅行不仅是抵达，也是一种观察历史、文化和他人生活的方式。</p><a class="folio-link" href="travel.html" data-zh="阅读旅行 →" data-en="Explore travel →">阅读旅行 →</a></article>
+<article class="folio-card"><span class="folio-number">04</span><h3 data-zh="写作与阅读" data-en="Writing &amp; reading">写作与阅读</h3><p data-zh="保留读过的文字、写下的片段，以及值得反复思考的问题。" data-en="Keeping words, fragments and questions worth returning to.">保留读过的文字、写下的片段，以及值得反复思考的问题。</p><a class="folio-link" href="library.html" data-zh="浏览书影音 →" data-en="Browse the library →">浏览书影音 →</a></article></div></section>
+<section class="folio-section"><div class="folio-heading"><span class="folio-kicker">02 / SELECTED WRITING</span><h2  data-zh="值得一读" data-en="Selected writing">值得一读</h2></div><article class="folio-feature"><div class="novel-cover" role="img" aria-label="Abstract cover of East of the Dead Sea"><span>ERNEST / FICTION</span><strong>死海以东</strong><small>EAST OF THE DEAD SEA</small><i></i></div><div><span class="folio-kicker">FEATURED NOVEL / 01</span><h2  data-zh="《死海以东》" data-en="East of the Dead Sea">《死海以东》</h2><p  data-zh="两位旅人在约旦的公路上短暂同行，地图与计划不断失灵，而那些没有被安排的片刻，构成了这趟旅程真正的意义。" data-en="Two travelers share a road through Jordan. Maps and plans repeatedly fail, leaving the unplanned moments to shape the meaning of their journey.">两位旅人在约旦的公路上短暂同行，地图与计划不断失灵，而那些没有被安排的片刻，构成了这趟旅程真正的意义。</p><a class="folio-button" href="stories/east-of-the-dead-sea.html" data-zh="阅读序章节选 →" data-en="Read opening excerpt →">阅读序章节选 →</a> <a class="folio-link" href="stories.html" data-zh="全部小说" data-en="All fiction">全部小说</a></div></article></section>
+<section class="folio-note"><h2 data-zh="有些东西不需要公开。" data-en="Not everything needs to be public.">有些东西不需要公开。</h2><p data-zh="这个网站只收录适合公开分享的想法和作品。个人记录与计划保留在私人空间。" data-en="Only ideas and work suitable for public sharing belong here. Personal records and plans stay in a private space.">这个网站只收录适合公开分享的想法和作品。个人记录与计划保留在私人空间。</p></section></main><footer class="folio-footer"><span>Ernest’s Journal</span><span data-zh="分享想法，保留私人生活。" data-en="Share ideas. Keep private life private.">分享想法，保留私人生活。</span><a href="about.html" data-zh="关于这个空间" data-en="About this space">关于这个空间</a></footer>
 </div>
-
-<main>
-  <article class="post fade-in" id="post-2026-03-29">
-    <div class="post-meta" data-i18n="home.meta.building">日记 - 2026-03-29 - 建站</div>
-    <h2 data-i18n="home.title.building">搭建我的网站</h2>
-    <p data-i18n="home.excerpt.building.1">今天我继续把计划页面打磨成不只是本地笔记的东西：它开始像一个小系统，能记住旅行念头、公假，以及未来时间的形状。</p>
-    <p data-i18n="home.excerpt.building.2">从 GitHub Pages 到 Cloudflare，这个网站正在变成我人生档案的一扇安静入口。</p>
-    <a class="readmore" href="posts/2026-03-29.html" data-i18n="home.read">阅读全文 -></a>
-  </article>
-
-  <article class="post fade-in" id="post-2026-01-30">
-    <div class="post-meta" data-i18n="home.meta.hello">日记 - 2026-01-30 - 开始</div>
-    <h2 data-i18n="home.title.hello">Hello World</h2>
-    <p data-i18n="home.excerpt.hello.1">今天我正式开始用 songyangao.com 记录生活。希望十年后回头看，这个开始依然值得。</p>
-    <p data-i18n="home.excerpt.hello.2">Ernest 的网站会在这里保存那些普通的日子，慢慢陪我往前走。</p>
-    <a class="readmore" href="posts/2026-01-30.html" data-i18n="home.read">阅读全文 -></a>
-  </article>
-</main>
-
-<script src="https://giscus.app/client.js"
-        data-repo="errrnestooo/errrnestooo.github.io"
-        data-repo-id="R_kgDORE4cDQ"
-        data-category="General"
-        data-category-id="DIC_kwDORE4cDc4C1paT"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="light"
-        data-lang="zh-CN"
-        crossorigin="anonymous"
-        async>
-</script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/site.js?v=remove-os-nav"></script>
-</body>
-</html>
+<script src="assets/js/i18n.js?v=folio20261223"></script>
+<script src="assets/js/site.js?v=folio20261223"></script>
+</body></html>
