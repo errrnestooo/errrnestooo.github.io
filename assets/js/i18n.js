@@ -388,7 +388,7 @@
   }
 
   function lang(){
-    return normalize(localStorage.getItem(storageKey) || "zh");
+    try{return normalize(localStorage.getItem(storageKey)||"zh")}catch(_){return "zh"}
   }
 
   function t(key, selectedLang){
@@ -413,7 +413,7 @@
 
   function apply(selectedLang){
     const activeLang = normalize(selectedLang || lang());
-    localStorage.setItem(storageKey, activeLang);
+    try{localStorage.setItem(storageKey,activeLang)}catch(_){}
     document.documentElement.lang = activeLang === "zh" ? "zh-CN" : "en";
 
     document.querySelectorAll("[data-zh][data-en]").forEach((node) => {

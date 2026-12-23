@@ -386,6 +386,7 @@
       .visited-grid{ grid-template-columns:1fr; }
     }
   </style>
+<link rel="stylesheet" href="assets/css/ux.css?v=20261223ux2">
 </head>
 <body>
   <main class="journal-page map-page">
@@ -410,7 +411,7 @@
 
     <section class="visited-map fade-in" aria-label="Map of featured places">
       <div class="map-copy"><p data-zh="点击地图标记或下面的地点卡片，查看地区和文化主题。" data-en="Select a map marker or a place card below for its region and cultural theme.">点击地图标记或下面的地点卡片，查看地区和文化主题。</p><div class="map-legend"><span><i class="swatch once"></i><span data-zh="历史旅行地点" data-en="Historical travel place">历史旅行地点</span></span><span><i class="swatch multi"></i><span data-zh="航程节点 · 入境未确认" data-en="Flight node · entry unconfirmed">航程节点 · 入境未确认</span></span><span><i class="swatch home"></i><span data-zh="旅行灵感" data-en="Inspiration">旅行灵感</span></span></div></div><div class="map-layout">
-        <div class="world-map-panel">
+        <div class="world-map-panel"><div class="ej-map-tools" aria-label="Map view"><button id="mapZoomOut" type="button" aria-label="Zoom out">−</button><button id="mapZoomReset" type="button" data-zh="适应" data-en="Fit">适应</button><button id="mapZoomIn" type="button" aria-label="Zoom in">+</button><button id="mapExpand" type="button" aria-pressed="false" data-zh="宽屏" data-en="Expand">宽屏</button></div>
           <div class="world-map-scroll">
             <svg class="world-map" id="geoWorldMap" viewBox="0 0 1100 560" role="img" aria-labelledby="mapTitle mapDesc">
               <title id="mapTitle">Map of featured places</title>
@@ -437,7 +438,7 @@
 
     <section class="visited-list fade-in" aria-label="Featured places">
       <h2 data-zh="全部地点" data-en="All places">全部地点</h2>
-      <div class="visited-grid" id="mapPlaceGrid"><button class="visited-button" type="button" data-country="china"><strong data-zh="中国内地" data-en="Mainland China">中国内地</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+      <div class="map-filter"><label><span data-zh="查找地点" data-en="Find a place">查找地点</span><input id="mapQuery" type="search" autocomplete="off" placeholder="Search / 搜索"></label><label><span data-zh="记录类型" data-en="Record type">记录类型</span><select id="mapKind"><option value="all" data-zh="全部类型" data-en="All types">全部类型</option><option value="once" data-zh="历史旅行地点" data-en="Historical places">历史旅行地点</option><option value="multi" data-zh="航程节点" data-en="Flight nodes">航程节点</option><option value="home" data-zh="旅行灵感" data-en="Inspiration">旅行灵感</option></select></label><button id="mapFilterClear" class="ej-filter-clear" type="button" data-zh="清空筛选" data-en="Clear filters">清空筛选</button></div><p id="mapResult" class="map-filter-result" aria-live="polite"></p><div class="visited-grid" id="mapPlaceGrid"><button class="visited-button" type="button" data-country="china"><strong data-zh="中国内地" data-en="Mainland China">中国内地</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
 <button class="visited-button" type="button" data-country="taiwan"><strong data-zh="台湾" data-en="Taiwan">台湾</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
 <button class="visited-button" type="button" data-country="japan"><strong data-zh="日本" data-en="Japan">日本</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
 <button class="visited-button" type="button" data-country="south-korea"><strong data-zh="韩国" data-en="South Korea">韩国</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
@@ -495,7 +496,7 @@
         note.textContent = item.note[activeLang] || item.note.en;
         count.textContent = item.count[activeLang] || item.count.en;
         tier.textContent = item.tier[activeLang] || item.tier.en; document.getElementById("mapTravelLink").href="travel.html?place="+encodeURIComponent(item.key);
-        document.querySelectorAll("[data-country]").forEach((node) => node.classList.toggle("is-active", node.dataset.country === id));
+        document.querySelectorAll("[data-country]").forEach(node=>{const active=node.dataset.country===item.key;node.classList.toggle("is-active",active);node.setAttribute("aria-pressed",String(active));const p=visits[node.dataset.country];if(p)node.setAttribute("aria-label",p.country[activeLang]+" · "+p.count[activeLang]);});
       }
 
       function tooltipHtml(item){
@@ -506,8 +507,8 @@
       function showTooltip(item, event){
         if(!tooltip || !item) return;
         tooltip.innerHTML = tooltipHtml(item);
-        tooltip.style.left = `${Math.min(event.clientX + 14, window.innerWidth - 250)}px`;
-        tooltip.style.top = `${Math.min(event.clientY + 14, window.innerHeight - 150)}px`;
+        tooltip.style.left = `${Math.max(8,Math.min(event.clientX + 14, window.innerWidth - 250))}px`;
+        tooltip.style.top = `${Math.max(8,Math.min(event.clientY + 14, window.innerHeight - 150))}px`;
         tooltip.classList.add("is-visible");
       }
 
@@ -516,25 +517,27 @@
       }
 
       function bindInteractive(node){
-        node.addEventListener("mouseenter", (event) => {
-          setActive(node.dataset.country);
-          showTooltip(visits[node.dataset.country], event);
-        });
-        node.addEventListener("focus", () => setActive(node.dataset.country));
-        node.addEventListener("click", (event) => {
-          setActive(node.dataset.country);
-          showTooltip(visits[node.dataset.country], event);
-        });
-        node.addEventListener("mousemove", (event) => showTooltip(visits[node.dataset.country], event));
-        node.addEventListener("mouseleave", hideTooltip);
-        node.addEventListener("blur", hideTooltip);
+        const id=node.dataset.country;
+        if(node.tagName.toLowerCase()!=="button")node.setAttribute("role","button");
+        node.addEventListener("mouseenter",event=>showTooltip(visits[id],event));
+        node.addEventListener("click",()=>{setActive(id);hideTooltip();try{const u=new URL(location.href);u.searchParams.set("place",id);history.replaceState(null,"",u)}catch(_){}});
+        node.addEventListener("keydown",e=>{if(node.tagName.toLowerCase()!=="button"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();node.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
+        node.addEventListener("mousemove",event=>showTooltip(visits[id],event));
+        node.addEventListener("mouseleave",hideTooltip);
+        node.addEventListener("blur",hideTooltip);
       }
-
       document.querySelectorAll(".visited-button").forEach(bindInteractive); setActive(activePlace);
+      const mapBox=document.querySelector(".visited-map"),mapSvg=document.getElementById("geoWorldMap"),
+        zoomIn=document.getElementById("mapZoomIn"),zoomOut=document.getElementById("mapZoomOut"),zoomReset=document.getElementById("mapZoomReset"),expand=document.getElementById("mapExpand"),q=document.getElementById("mapQuery"),filter=document.getElementById("mapKind"),result=document.getElementById("mapResult");
+      let zoom=1;
+      function renderZoom(){mapSvg.style.width=(zoom*100)+"%";zoomOut.disabled=zoom<=1;zoomIn.disabled=zoom>=2.5;zoomReset.textContent=zoom===1?(lang()==="zh"?"适应":"Fit"):Math.round(zoom*100)+"%";zoomIn.setAttribute("aria-label",lang()==="zh"?"放大地图":"Zoom in");zoomOut.setAttribute("aria-label",lang()==="zh"?"缩小地图":"Zoom out");zoomReset.setAttribute("aria-label",lang()==="zh"?"适应屏幕":"Fit map to screen");}
+      zoomIn.addEventListener("click",()=>{zoom=Math.min(2.5,zoom+.25);renderZoom()});zoomOut.addEventListener("click",()=>{zoom=Math.max(1,zoom-.25);renderZoom()});zoomReset.addEventListener("click",()=>{zoom=1;renderZoom();document.querySelector(".world-map-scroll").scrollLeft=0});expand.addEventListener("click",()=>{const expanded=mapBox.classList.toggle("map-large");expand.setAttribute("aria-pressed",String(expanded));expand.textContent=expanded?(lang()==="zh"?"还原":"Restore"):(lang()==="zh"?"宽屏":"Expand");});
+      function renderFilter(){const term=q.value.trim().toLowerCase();let visible=0;document.querySelectorAll("#mapPlaceGrid .visited-button").forEach(b=>{const p=visits[b.dataset.country],match=(filter.value==="all"||filter.value===p.tierClass)&&(!term||Object.values(p.country).concat(Object.values(p.city),Object.values(p.tier)).join(" ").toLowerCase().includes(term));b.hidden=!match;if(match)visible++;});result.textContent=lang()==="zh"?("显示 "+visible+" 个地点"):(visible+" places shown");}
+      q.addEventListener("input",renderFilter);filter.addEventListener("change",renderFilter);document.getElementById("mapFilterClear").addEventListener("click",()=>{q.value="";filter.value="all";renderFilter();});renderZoom();renderFilter();
 
       async function renderGeoMap(){
         if(!window.d3 || !window.topojson) {
-          if(loading) loading.textContent = "\u5730\u56fe\u8d44\u6e90\u6682\u65f6\u65e0\u6cd5\u8f7d\u5165\u3002";
+          if(loading) loading.textContent = lang()==="zh"?"底图暂不可用，仍可通过下方地点列表浏览。":"The basemap is unavailable. You can still explore the place list below.";
           return;
         }
 
@@ -611,16 +614,15 @@
       }
 
       renderGeoMap().catch(() => {
-        if(loading) loading.textContent = "\u5730\u56fe\u8d44\u6e90\u6682\u65f6\u65e0\u6cd5\u8f7d\u5165\u3002";
+        if(loading) loading.textContent = lang()==="zh"?"底图暂不可用，仍可通过下方地点列表浏览。":"The basemap is unavailable. You can still explore the place list below.";
       });
 
       window.addEventListener("ernest:languagechange", () => {
-        const active = document.querySelector(".geo-country.is-active, .geo-marker.is-active, .visited-button.is-active");
-        setActive(active ? active.dataset.country : "jordan");
+        setActive(activePlace);renderZoom();renderFilter();expand.textContent=mapBox.classList.contains("map-large")?(lang()==="zh"?"还原":"Restore"):(lang()==="zh"?"宽屏":"Expand");
       });
     });
   </script>
-  <script src="assets/js/i18n.js?v=20261223final"></script>
-  <script src="assets/js/site.js?v=20261223final"></script>
+  <script src="assets/js/i18n.js?v=20261223ux2"></script>
+  <script src="assets/js/site.js?v=20261223ux2"></script>
 </body>
 </html>
