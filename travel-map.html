@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="以文学与文化为线索的世界主题地图。">
+  <meta name="description" content="按地区探索公开的历史旅行地点、航程节点和旅行灵感。">
   <meta property="og:title" content="Travel Map | Ernest's Journal">
-  <meta property="og:description" content="Visited countries highlighted on a warm minimalist world map.">
+  <meta property="og:description" content="A map of historical places, flight nodes and travel inspiration.">
   <meta property="og:type" content="website">
   <title>Travel Map | Ernest's Journal</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -13,9 +13,7 @@
   <style>
     .map-page{ max-width:1180px; }
 
-    .travel-stats{
-      display:grid;
-      grid-template-columns:repeat(4,minmax(0,1fr));
+    .travel-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
       gap:14px;
       margin:0 0 30px;
     }
@@ -406,12 +404,12 @@
       <a href="about.html">&#x5173;&#x4E8E;</a>
     </div>
 
-    <header class="journal-hero fade-in"><div class="journal-kicker">PLACES / INSPIRATION</div><h1 data-zh="世界的阅读地图" data-en="A reading map of the world">世界的阅读地图</h1><p data-zh="用地理、文化与文学连接一些值得探索的地方。这不是私人行踪或旅行日程。" data-en="Connecting places worth exploring through geography, culture and literature. This is not a personal itinerary or location history.">用地理、文化与文学连接一些值得探索的地方。这不是私人行踪或旅行日程。</p></header>
+    <header class="journal-hero fade-in"><div class="journal-kicker">TRAVEL ATLAS / PUBLIC ARCHIVE</div><h1 data-zh="旅行足迹地图" data-en="Travel atlas">旅行足迹地图</h1><p data-zh="大学时期的历史旅行记录与公开旅行札记汇聚在地图上，按国家和地区展示，不公开个人日期、路线或行踪。" data-en="Earlier travel records and public field notes meet on a map, grouped by country and region without personal dates, routes or location history.">大学时期的历史旅行记录与公开旅行札记汇聚在地图上，按国家和地区展示，不公开个人日期、路线或行踪。</p></header><section class="travel-stats fade-in" aria-label="Archive categories"><article class="travel-stat"><span data-zh="历史旅行地点（国/地区）" data-en="Historical places (country/region)">历史旅行地点（国/地区）</span><strong>15</strong></article><article class="travel-stat"><span data-zh="入境未确认的航程节点" data-en="Unconfirmed flight nodes">入境未确认的航程节点</span><strong>4</strong></article><article class="travel-stat"><span data-zh="旅行灵感" data-en="Inspiration">旅行灵感</span><strong>2</strong></article></section>
 
     
 
     <section class="visited-map fade-in" aria-label="Map of featured places">
-      <div class="map-copy"><p data-zh="点击地图或下方地点，查看文学与文化灵感。" data-en="Select a place on the map or below for a cultural or literary note.">点击地图或下方地点，查看文学与文化灵感。</p><div class="map-legend"><span><i class="swatch once"></i><span data-zh="主题地点" data-en="Featured places">主题地点</span></span><span><i class="swatch none"></i><span data-zh="其他地区" data-en="Other regions">其他地区</span></span></div></div><div class="map-layout">
+      <div class="map-copy"><p data-zh="点击地图标记或下面的地点卡片，查看地区和文化主题。" data-en="Select a map marker or a place card below for its region and cultural theme.">点击地图标记或下面的地点卡片，查看地区和文化主题。</p><div class="map-legend"><span><i class="swatch once"></i><span data-zh="历史旅行地点" data-en="Historical travel place">历史旅行地点</span></span><span><i class="swatch multi"></i><span data-zh="航程节点 · 入境未确认" data-en="Flight node · entry unconfirmed">航程节点 · 入境未确认</span></span><span><i class="swatch home"></i><span data-zh="旅行灵感" data-en="Inspiration">旅行灵感</span></span></div></div><div class="map-layout">
         <div class="world-map-panel">
           <div class="world-map-scroll">
             <svg class="world-map" id="geoWorldMap" viewBox="0 0 1100 560" role="img" aria-labelledby="mapTitle mapDesc">
@@ -432,24 +430,34 @@
               <span id="visitTier"></span>
             </div>
           </div>
-          <a href="travel.html" data-zh="&#x9605;&#x8BFB;&#x65C5;&#x7A0B; &#x2192;" data-en="Read Journey &rarr;">&#x9605;&#x8BFB;&#x65C5;&#x7A0B; &#x2192;</a>
+          <a id="mapTravelLink" href="travel.html?place=jordan" data-zh="查看旅行档案 →" data-en="View travel archive →">查看旅行档案 →</a>
         </aside>
       </div>
     </section>
 
     <section class="visited-list fade-in" aria-label="Featured places">
-      <h2 data-zh="主题地点" data-en="Featured places">主题地点</h2>
-      <div class="visited-grid">
-        <button class="visited-button" type="button" data-country="singapore"><strong>Singapore</strong></button>
-        <button class="visited-button" type="button" data-country="thailand"><strong>Thailand</strong></button>
-        <button class="visited-button" type="button" data-country="oman"><strong>Oman</strong></button>
-        <button class="visited-button" type="button" data-country="bahrain"><strong>Bahrain</strong></button>
-        <button class="visited-button is-active" type="button" data-country="jordan"><strong>Jordan</strong></button>
-        <button class="visited-button" type="button" data-country="israel"><strong>Israel</strong></button>
-        <button class="visited-button" type="button" data-country="turkey"><strong>Turkey</strong></button>
-        <button class="visited-button" type="button" data-country="uzbekistan"><strong>Uzbekistan</strong></button>
-        <button class="visited-button" type="button" data-country="australia"><strong>Australia</strong></button>
-      </div>
+      <h2 data-zh="全部地点" data-en="All places">全部地点</h2>
+      <div class="visited-grid" id="mapPlaceGrid"><button class="visited-button" type="button" data-country="china"><strong data-zh="中国内地" data-en="Mainland China">中国内地</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="taiwan"><strong data-zh="台湾" data-en="Taiwan">台湾</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="japan"><strong data-zh="日本" data-en="Japan">日本</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="south-korea"><strong data-zh="韩国" data-en="South Korea">韩国</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="cambodia"><strong data-zh="柬埔寨" data-en="Cambodia">柬埔寨</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="singapore"><strong data-zh="新加坡" data-en="Singapore">新加坡</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="thailand"><strong data-zh="泰国" data-en="Thailand">泰国</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button is-active" type="button" data-country="jordan"><strong data-zh="约旦" data-en="Jordan">约旦</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="oman"><strong data-zh="阿曼" data-en="Oman">阿曼</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="bahrain"><strong data-zh="巴林" data-en="Bahrain">巴林</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="israel"><strong data-zh="以色列" data-en="Israel">以色列</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="turkey"><strong data-zh="土耳其" data-en="Türkiye">土耳其</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="uzbekistan"><strong data-zh="乌兹别克斯坦" data-en="Uzbekistan">乌兹别克斯坦</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="australia"><strong data-zh="澳大利亚" data-en="Australia">澳大利亚</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="uk"><strong data-zh="英国" data-en="United Kingdom">英国</strong><small data-zh="历史地点" data-en="Historical place">历史地点</small></button>
+<button class="visited-button" type="button" data-country="hong-kong"><strong data-zh="香港" data-en="Hong Kong">香港</strong><small data-zh="航程节点" data-en="Flight node">航程节点</small></button>
+<button class="visited-button" type="button" data-country="macau"><strong data-zh="澳门" data-en="Macau">澳门</strong><small data-zh="航程节点" data-en="Flight node">航程节点</small></button>
+<button class="visited-button" type="button" data-country="malaysia"><strong data-zh="马来西亚" data-en="Malaysia">马来西亚</strong><small data-zh="航程节点" data-en="Flight node">航程节点</small></button>
+<button class="visited-button" type="button" data-country="uae"><strong data-zh="阿联酋" data-en="United Arab Emirates">阿联酋</strong><small data-zh="航程节点" data-en="Flight node">航程节点</small></button>
+<button class="visited-button" type="button" data-country="madagascar"><strong data-zh="马达加斯加" data-en="Madagascar">马达加斯加</strong><small data-zh="灵感" data-en="Inspiration">灵感</small></button>
+<button class="visited-button" type="button" data-country="iceland"><strong data-zh="冰岛" data-en="Iceland">冰岛</strong><small data-zh="灵感" data-en="Inspiration">灵感</small></button></div>
     </section>
 
     <div class="map-tooltip" id="mapTooltip" aria-hidden="true"></div>
@@ -457,21 +465,11 @@
     <footer class="archive-footer" data-i18n="footer">Ernest's Journal - &#x5728;&#x65B0;&#x52A0;&#x5761;&#x7F13;&#x6162;&#x5EFA;&#x9020;&#x7684;&#x4E2A;&#x4EBA;&#x6863;&#x6848;</footer>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="assets/js/travel-archive.js"></script><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function(){
-      const visits = {
-        singapore: { iso2:"SG", isoN3:"702", key:"singapore", tierClass:"once", marker:[103.8198,1.3521], country:{ zh:"\u65b0\u52a0\u5761", en:"Singapore" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"港口、城市与多元文化。", en:"A port city and its diverse cultures." } },
-        thailand: { iso2:"TH", isoN3:"764", key:"thailand", tierClass:"once", marker:[100.9925,15.8700], country:{ zh:"\u6cf0\u56fd", en:"Thailand" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"\u70ed\u5e26\u5468\u672b\uff0c\u5728\u6f6e\u6e7f\u7a7a\u6c14\u91cc\u77ed\u6682\u9003\u79bb\u3002", en:"Tropical weekends and short escapes in humid air." } },
-        oman: { iso2:"OM", isoN3:"512", key:"oman", tierClass:"once", marker:[55.9233,21.4735], country:{ zh:"\u963f\u66fc", en:"Oman" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"Muscat \u4e0e\u6d77\u8fb9\u516c\u8def\uff0c\u9ece\u660e\u524d\u7684\u98ce\u5f88\u8f7b\u3002", en:"Muscat and the coastal road, with a light wind before dawn." } },
-        bahrain: { iso2:"BH", isoN3:"048", key:"bahrain", tierClass:"once", marker:[50.5577,26.0667], country:{ zh:"\u5df4\u6797", en:"Bahrain" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"\u77ed\u6682\u505c\u7559\uff0c\u4e00\u5ea7\u6d77\u6e7e\u57ce\u5e02\u7684\u70ed\u548c\u5149\u3002", en:"A brief stop, a Gulf city made of heat and light." } },
-        jordan: { iso2:"JO", isoN3:"400", key:"jordan", tierClass:"once", marker:[36.2384,30.5852], country:{ zh:"\u7ea6\u65e6", en:"Jordan" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"Amman \u5230 Petra\uff0c\u77f3\u5934\u50cf\u628a\u65f6\u95f4\u4fdd\u5b58\u4e86\u4e0b\u6765\u3002", en:"From Amman to Petra, stone seemed to keep time for everyone." } },
-        israel: { iso2:"IL", isoN3:"376", key:"israel", tierClass:"once", marker:[34.8516,31.0461], country:{ zh:"\u4ee5\u8272\u5217", en:"Israel" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"\u8036\u8def\u6492\u51b7\u7684\u51ac\u5929\uff0c\u5386\u53f2\u4e0e\u65e5\u5e38\u5e76\u6392\u884c\u8d70\u3002", en:"Jerusalem in winter, history and daily life walking side by side." } },
-        turkey: { iso2:"TR", isoN3:"792", key:"turkey", tierClass:"once", marker:[35.2433,38.9637], country:{ zh:"\u571f\u8033\u5176", en:"Turkey" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"\u4f0a\u65af\u5766\u5e03\u5c14\u7684\u6d77\u5ce1\uff0c\u50cf\u4e00\u6761\u7f13\u6162\u7684\u8fb9\u754c\u3002", en:"The Bosphorus in Istanbul, a slow border made of water." } },
-        uzbekistan: { iso2:"UZ", isoN3:"860", key:"uzbekistan", tierClass:"once", marker:[64.5853,41.3775], country:{ zh:"\u4e4c\u5179\u522b\u514b\u65af\u5766", en:"Uzbekistan" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"\u6492\u9a6c\u5c14\u7f55\u7684\u591c\u8f66\uff0c\u4e2d\u4e9a\u5728\u7a97\u5916\u6162\u6162\u540e\u9000\u3002", en:"The night bus to Samarkand, Central Asia moving past the window." } },
-        australia: { iso2:"AU", isoN3:"036", key:"australia", tierClass:"once", marker:[133.7751,-25.2744], country:{ zh:"\u6fb3\u5927\u5229\u4e9a", en:"Australia" }, years:"", count:{ zh:"文化与文学", en:"Culture & literature" }, tier:{ zh:"", en:"" }, note:{ zh:"\u66f4\u5bbd\u7684\u5929\u5149\uff0c\u66f4\u6162\u7684\u8def\u3002", en:"Wider light, slower roads." } }
-      };
+      const labels={archived:{zh:"历史旅行地点",en:"Historical travel place"},transit:{zh:"航程节点 · 入境未确认",en:"Flight node · entry unconfirmed"},inspiration:{zh:"旅行灵感",en:"Travel inspiration"}};const visits=Object.fromEntries(window.ErnestTravelArchive.map(p=>[p.id,{key:p.id,isoN3:p.iso,tierClass:p.kind==="archived"?"once":p.kind==="transit"?"multi":"home",country:{zh:p.zh,en:p.en},city:{zh:p.cityZh,en:p.cityEn},count:labels[p.kind],tier:{zh:p.regZh,en:p.regEn},note:{zh:p.noteZh,en:p.noteEn},marker:p.marker} ])); const requested=new URLSearchParams(location.search).get("place"); let activePlace=visits[requested]?requested:"jordan";
 
       const visitedByIsoN3 = Object.values(visits).reduce((map, item) => {
         map[item.isoN3] = item;
@@ -487,13 +485,13 @@
       const lang = () => window.ErnestI18n ? window.ErnestI18n.lang() : "zh";
 
       function setActive(id){
-        const item = visits[id] || visits.jordan;
+        const item = visits[id] || visits.jordan; activePlace=item.key;
         const activeLang = lang();
         country.textContent = item.country[activeLang] || item.country.en;
-        years.textContent = item.years;
+        years.textContent = item.city[activeLang] || item.city.en;
         note.textContent = item.note[activeLang] || item.note.en;
         count.textContent = item.count[activeLang] || item.count.en;
-        tier.textContent = item.tier[activeLang] || item.tier.en;
+        tier.textContent = item.tier[activeLang] || item.tier.en; document.getElementById("mapTravelLink").href="travel.html?place="+encodeURIComponent(item.key);
         document.querySelectorAll("[data-country]").forEach((node) => node.classList.toggle("is-active", node.dataset.country === id));
       }
 
@@ -529,7 +527,7 @@
         node.addEventListener("blur", hideTooltip);
       }
 
-      document.querySelectorAll(".visited-button").forEach(bindInteractive);
+      document.querySelectorAll(".visited-button").forEach(bindInteractive); setActive(activePlace);
 
       async function renderGeoMap(){
         if(!window.d3 || !window.topojson) {
@@ -595,10 +593,10 @@
         marker.append("circle").attr("class", "marker-dot").attr("r", (item) => item.tierClass === "home" ? 5.8 : 4.8);
         marker.each(function(){ bindInteractive(this); });
 
-        const labels = ["singapore", "thailand", "oman", "turkey", "uzbekistan", "australia"].map((key) => visits[key]);
+        const visibleLabels = ["china","japan","jordan","uzbekistan","australia","uk","madagascar","iceland"].map((key)=>visits[key]);
         svg.append("g")
           .selectAll("text")
-          .data(labels)
+          .data(visibleLabels)
           .join("text")
           .attr("class", "geo-label")
           .attr("x", (item) => projection(item.marker)[0] + 9)
@@ -606,7 +604,7 @@
           .text((item) => item.country.en);
 
         if(loading) loading.remove();
-        setActive("jordan");
+        setActive(activePlace);
       }
 
       renderGeoMap().catch(() => {
