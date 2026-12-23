@@ -520,7 +520,7 @@
         const id=node.dataset.country;
         if(node.tagName.toLowerCase()!=="button")node.setAttribute("role","button");
         node.addEventListener("mouseenter",event=>showTooltip(visits[id],event));
-        node.addEventListener("click",()=>{setActive(id);hideTooltip();try{const u=new URL(location.href);u.searchParams.set("place",id);history.replaceState(null,"",u)}catch(_){}});
+        node.addEventListener("click",()=>{setActive(id);hideTooltip();try{const u=new URL(location.href);u.searchParams.set("place",id);history.replaceState(null,"",u)}catch(_){};if(node.classList.contains("visited-button")){const detail=document.querySelector(".map-note-card");const box=detail.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight){detail.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}});
         node.addEventListener("keydown",e=>{if(node.tagName.toLowerCase()!=="button"&&(e.key==="Enter"||e.key===" ")){e.preventDefault();node.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
         node.addEventListener("mousemove",event=>showTooltip(visits[id],event));
         node.addEventListener("mouseleave",hideTooltip);
@@ -623,6 +623,6 @@
     });
   </script>
   <script src="assets/js/i18n.js?v=20261223ux2"></script>
-  <script src="assets/js/site.js?v=20261223ux2"></script>
+  <script src="assets/js/site.js?v=20261223ux2b"></script>
 </body>
 </html>

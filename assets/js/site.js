@@ -22,7 +22,7 @@
     ["plans.html","计划工具","Planner","本地旅行规划 / Local travel planner","secondary"]
   ];
   const works=[
-    ["stories/east-of-the-dead-sea.html","死海以东","East of the Dead Sea","中文长篇小说序章节选 / Novel excerpt"],
+    ["stories/east-of-the-dead-sea.html","死海以东","East of the Dead Sea","约旦公路文学 · 中文长篇小说节选 / Jordan road novel excerpt"],
     ["stories/road-to-petra.html","去佩特拉之前的路","The Road Before Petra","公路文学 / Road fiction"],
     ["stories/rain-at-tanjong-pagar.html","丹戎巴葛的雨","Rain at Tanjong Pagar","短篇小说 / Short fiction"]
   ];
@@ -46,7 +46,7 @@
     const menu=header.querySelector("[data-ej-menu]"),more=header.querySelector("[data-ej-more]");
     const render=()=>{header.classList.toggle("ej-menu-open",state.menu);header.classList.toggle("ej-more-open",state.more);menu.setAttribute("aria-expanded",String(state.menu));menu.innerHTML=svg(state.menu?"close":"menu");more.setAttribute("aria-expanded",String(state.more));updateLanguage();};
     menu.addEventListener("click",()=>{state.menu=!state.menu;state.more=false;render()});more.addEventListener("click",()=>{state.more=!state.more;render()});
-    document.addEventListener("click",e=>{if(!header.contains(e.target)&&(state.more||state.menu)){state.more=state.menu=false;render();}});
+    document.addEventListener("click",e=>{if(!(e.composedPath ? e.composedPath().includes(header) : header.contains(e.target))&&(state.more||state.menu)){state.more=state.menu=false;render();}});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(state.more||state.menu)){const target=state.menu?menu:more;state.more=state.menu=false;render();target.focus()}});
     const compact=()=>{const isCompact=header.clientWidth<1040;header.classList.toggle("ej-compact",isCompact);if(!isCompact&&state.menu){state.menu=false;render();}};if("ResizeObserver" in window){new ResizeObserver(compact).observe(header)}else window.addEventListener("resize",compact);compact();
     header.querySelectorAll("[data-lang-option]").forEach(b=>b.addEventListener("click",()=>i18n?.apply(b.dataset.langOption)));
