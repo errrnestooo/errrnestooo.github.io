@@ -11,10 +11,10 @@ window.ErnestTravelArchive=[
       104,
       35
     ],
-    "cityZh": "北京、上海、杭州、成都、大理、西安、西北与高原",
-    "cityEn": "Beijing, Shanghai, Hangzhou, Chengdu, Dali, Xi’an, the northwest and highlands",
-    "noteZh": "从古都、江南到西部公路与高原，观察不同的地域文化。",
-    "noteEn": "From ancient capitals and the Jiangnan region to western landscapes, a study in regional cultures.",
+    "cityZh": "北京、上海、成都、大理、西安、西藏等",
+    "cityEn": "Beijing, Shanghai, Chengdu, Dali, Xi’an, Tibet and more",
+    "noteZh": "从古都与江南到西部高原：拉萨历史建筑、羊卓雍错、冈仁波齐一带的徒步与自然文化。",
+    "noteEn": "From ancient capitals and Jiangnan to the western highlands: Lhasa’s historic architecture, Yamdrok Lake, and the landscapes around Mount Kailash.",
     "kind": "archived"
   },
   {
@@ -86,6 +86,23 @@ window.ErnestTravelArchive=[
     "kind": "archived"
   },
   {
+    "id": "philippines",
+    "iso": "608",
+    "zh": "菲律宾",
+    "en": "Philippines",
+    "regZh": "东南亚",
+    "regEn": "Southeast Asia",
+    "marker": [
+      122.88,
+      12.88
+    ],
+    "cityZh": "宿务、薄荷岛",
+    "cityEn": "Cebu, Bohol",
+    "noteZh": "海岛自然、海洋文化、古堡与宿务的城市历史。",
+    "noteEn": "Island landscapes, marine culture, historic forts and Cebu’s urban history.",
+    "kind": "archived"
+  },
+  {
     "id": "singapore",
     "iso": "702",
     "zh": "新加坡",
@@ -130,8 +147,8 @@ window.ErnestTravelArchive=[
       36.2384,
       30.5852
     ],
-    "cityZh": "安曼、佩特拉、瓦迪拉姆",
-    "cityEn": "Amman, Petra, Wadi Rum",
+    "cityZh": "安曼、死海、佩特拉、瓦迪拉姆",
+    "cityEn": "Amman, Dead Sea, Petra, Wadi Rum",
     "noteZh": "在历史与沙漠之间，《死海以东》的文学背景。",
     "noteEn": "History and desert landscapes, the setting of East of the Dead Sea.",
     "kind": "archived"
@@ -147,8 +164,8 @@ window.ErnestTravelArchive=[
       55.9233,
       21.4735
     ],
-    "cityZh": "马斯喀特与海岸",
-    "cityEn": "Muscat and the coast",
+    "cityZh": "马斯喀特、苏尔、山地与海岸",
+    "cityEn": "Muscat, Sur, mountains and coast",
     "noteZh": "古城、山地、峡谷与海边风景。",
     "noteEn": "Old towns, mountains, canyons and the coast.",
     "kind": "archived"
@@ -181,10 +198,27 @@ window.ErnestTravelArchive=[
       34.8516,
       31.0461
     ],
-    "cityZh": "耶路撒冷",
-    "cityEn": "Jerusalem",
-    "noteZh": "历史与日常生活并置的古城。",
-    "noteEn": "An ancient city where history and daily life meet.",
+    "cityZh": "特拉维夫、耶路撒冷",
+    "cityEn": "Tel Aviv, Jerusalem",
+    "noteZh": "地中海海岸、城市历史与古城文化。",
+    "noteEn": "The Mediterranean coast, urban history and old-city culture.",
+    "kind": "archived"
+  },
+  {
+    "id": "palestine",
+    "iso": "275",
+    "zh": "巴勒斯坦",
+    "en": "Palestine",
+    "regZh": "中东",
+    "regEn": "Middle East",
+    "marker": [
+      35.2,
+      31.7
+    ],
+    "cityZh": "伯利恒",
+    "cityEn": "Bethlehem",
+    "noteZh": "古城、宗教建筑与地方历史。",
+    "noteEn": "Old-city streets, religious architecture and local history.",
     "kind": "archived"
   },
   {
@@ -215,10 +249,10 @@ window.ErnestTravelArchive=[
       64.5853,
       41.3775
     ],
-    "cityZh": "撒马尔罕",
-    "cityEn": "Samarkand",
-    "noteZh": "丝路城市、历史建筑与中亚文化。",
-    "noteEn": "Silk Road cities, historic architecture and Central Asian culture.",
+    "cityZh": "塔什干、撒马尔罕、布哈拉、希瓦",
+    "cityEn": "Tashkent, Samarkand, Bukhara, Khiva",
+    "noteZh": "丝绸之路的古城、经学院、城墙、市场与沙漠边缘的生活。",
+    "noteEn": "Silk Road cities, historic madrasas, walls, markets, and life on the edge of the desert.",
     "kind": "archived"
   },
   {
@@ -283,11 +317,11 @@ window.ErnestTravelArchive=[
       113.55,
       22.2
     ],
-    "cityZh": "历史航程节点",
-    "cityEn": "Historical flight node",
-    "noteZh": "航班记录出现此地，是否实际入境未确认。",
-    "noteEn": "Appears in flight records; a visit beyond the airport is not confirmed.",
-    "kind": "transit"
+    "cityZh": "澳门半岛与氹仔",
+    "cityEn": "Macau Peninsula and Taipa",
+    "noteZh": "城市建筑、街巷与本地饮食文化。",
+    "noteEn": "Urban architecture, neighborhood streets and local food culture.",
+    "kind": "archived"
   },
   {
     "id": "malaysia",
@@ -321,6 +355,23 @@ window.ErnestTravelArchive=[
     "cityEn": "Dubai flight node",
     "noteZh": "航班记录出现此地，是否实际入境未确认。",
     "noteEn": "Appears in flight records; a visit beyond the airport is not confirmed.",
+    "kind": "transit"
+  },
+  {
+    "id": "greece",
+    "iso": "300",
+    "zh": "希腊",
+    "en": "Greece",
+    "regZh": "欧洲",
+    "regEn": "Europe",
+    "marker": [
+      23.72,
+      37.98
+    ],
+    "cityZh": "雅典航程节点",
+    "cityEn": "Athens flight node",
+    "noteZh": "历史航程中经过此地，是否实际入境未确认。",
+    "noteEn": "Appears as a historical flight connection; entry beyond the airport is not confirmed.",
     "kind": "transit"
   },
   {
