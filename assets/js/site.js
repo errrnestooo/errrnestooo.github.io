@@ -26,6 +26,15 @@
     ["stories/road-to-petra.html","去佩特拉之前的路","The Road Before Petra","公路文学 / Road fiction"],
     ["stories/rain-at-tanjong-pagar.html","丹戎巴葛的雨","Rain at Tanjong Pagar","短篇小说 / Short fiction"]
   ];
+  // Public travel themes only; link to the existing atlas cards, never private records.
+  const places=[
+    ["travel-map.html?place=china","西藏高原 · 中国地图卡片","Tibetan Plateau · China map card","公开旅行地图 / Public travel atlas","place","西藏 Tibet Tibetan Plateau"],
+    ["travel-map.html?place=macau","澳门 · 地图卡片","Macau · Map card","公开旅行地图 / Public travel atlas","place","澳門 Macao"],
+    ["travel-map.html?place=philippines","薄荷岛 · 菲律宾地图卡片","Bohol · Philippines map card","公开旅行地图 / Public travel atlas","place","薄荷島 Bohol Philippines 菲律宾 菲律賓"],
+    ["travel-map.html?place=uzbekistan","丝绸之路 · 乌兹别克斯坦地图卡片","Silk Road · Uzbekistan map card","公开旅行地图 / Public travel atlas","place","絲綢之路 Silk Road Uzbekistan 中亚 中亞 Central Asia"]
+  ];
+  const searchIndex=[...pages,...works,...places];
+  function matchingPages(query){const q=query.trim().toLowerCase();return searchIndex.filter(p=>!q||[...p.slice(1,4),p[5]||""].join(" ").toLowerCase().includes(q))}
   const here=location.pathname.replace(/\\/g,"/"),nested=/\/(stories|posts)\//.test(here),prefix=nested?"../":"";
   let section=here.split("/").pop()||"index.html";if(nested&&here.includes("/stories/"))section="stories.html";
   const icon=(name)=>({menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>',moon:'<path d="M20 15.6A8.4 8.4 0 0 1 8.4 4 8.5 8.5 0 1 0 20 15.6Z"/>',down:'<path d="m7 10 5 5 5-5"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>'}[name]||"");
@@ -56,11 +65,11 @@
   }
   function openSearch(header){
     let dialog=document.querySelector("#ejSearch");
-    if(!dialog){dialog=document.createElement("dialog");dialog.id="ejSearch";dialog.className="ej-search";dialog.innerHTML='<div class="ej-search-top"><h2 data-ej-search-title></h2><button type="button" class="ej-icon-button" data-close-search>'+svg("close")+'</button></div><label for="ejSearchInput" data-ej-search-label></label><input type="search" id="ejSearchInput" autocomplete="off"><p class="ej-search-hint"></p><div class="ej-search-results"></div>';document.body.append(dialog);
+    if(!dialog){dialog=document.createElement("dialog");dialog.id="ejSearch";dialog.className="ej-search";dialog.setAttribute("aria-labelledby","ejSearchTitle");dialog.innerHTML='<div class="ej-search-top"><h2 id="ejSearchTitle" data-ej-search-title></h2><button type="button" class="ej-icon-button" data-close-search>'+svg("close")+'</button></div><label for="ejSearchInput" data-ej-search-label></label><input type="search" id="ejSearchInput" autocomplete="off"><p class="ej-search-hint" role="status"></p><div class="ej-search-results"></div>';document.body.append(dialog);
       dialog.querySelector("[data-close-search]").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener("close",()=>header.querySelector("[data-ej-search]").focus());dialog.querySelector("input").addEventListener("input",()=>renderSearch(dialog));}
     dialog.querySelector("[data-ej-search-title]").textContent=L("查找页面","Find a page");dialog.querySelector("[data-ej-search-label]").textContent=L("搜索标题或主题","Search by title or topic");dialog.querySelector("input").placeholder=L("例如：约旦、小说、地图…","e.g. Jordan, fiction, map…");dialog.querySelector("[data-close-search]").setAttribute("aria-label",L("关闭","Close"));dialog.querySelector("input").value="";renderSearch(dialog);if(!dialog.open)dialog.showModal();dialog.querySelector("input").focus();
   }
-  function renderSearch(dialog){const q=dialog.querySelector("input").value.trim().toLowerCase(),list=dialog.querySelector(".ej-search-results"),results=[...pages,...works].filter(p=>!q||p.slice(1,4).join(" ").toLowerCase().includes(q));dialog.querySelector(".ej-search-hint").textContent=L(results.length+" 个相关页面",results.length+" matching pages");list.replaceChildren(...results.map(p=>{const a=document.createElement("a");a.href=prefix+p[0];const title=document.createElement("strong");title.textContent=L(p[1],p[2]);const sub=document.createElement("small");sub.textContent=p[3].split(" / ")[language()==="zh"?0:1]||p[3];a.append(title,sub);return a}));if(!results.length){const p=document.createElement("p");p.textContent=L("未找到相关页面。试试其他关键词。","No matching pages. Try another keyword.");list.append(p);}}
+  function renderSearch(dialog){const q=dialog.querySelector("input").value.trim().toLowerCase(),list=dialog.querySelector(".ej-search-results"),results=matchingPages(q);dialog.querySelector(".ej-search-hint").textContent=L(results.length+" 个相关页面",results.length+" matching pages");list.replaceChildren(...results.map(p=>{const a=document.createElement("a");a.href=prefix+p[0];const title=document.createElement("strong");title.textContent=L(p[1],p[2]);const sub=document.createElement("small");sub.textContent=p[3].split(" / ")[language()==="zh"?0:1]||p[3];a.append(title,sub);return a}));if(!results.length){const p=document.createElement("p");p.textContent=L("未找到相关页面。试试其他关键词。","No matching pages. Try another keyword.");list.append(p);}}
   function buildReadingTools(){
     const prose=document.querySelector(".folio-prose, .story-body");if(!prose)return;
     const toolbar=document.createElement("div");toolbar.className="ej-reader-controls";toolbar.setAttribute("role","group");toolbar.setAttribute("aria-label","Reading controls");
